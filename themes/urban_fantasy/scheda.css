@@ -1,0 +1,743 @@
+/**
+ * URBAN FANTASY THEME - Character Sheet Stylesheet
+ * Scheda Personaggio: Sidebar + Scheda Libera personalizzabile
+ * Design responsive e moderno
+ * 
+ * @theme urban_fantasy
+ * @version 1.0
+ */
+
+/* ========================================
+   CONTAINER PRINCIPALE SCHEDA
+   ======================================== */
+div.pagina_scheda {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+    width: 100%;
+}
+
+div.pagina_scheda div.pagebody {
+    display: flex;
+    gap: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   SIDEBAR LATERALE
+   Contiene: Avatar, Nome, Cognome, Età, Exp, Stato
+   ======================================== */
+div.scheda_sidebar {
+    flex: 0 0 300px;
+    min-width: 280px;
+    background: var(--color-dark-2);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    position: sticky;
+    top: var(--spacing-lg);
+    align-self: flex-start;
+}
+
+/* Avatar/Ritratto */
+div.ritratto {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+div.ritratto_avatar {
+    width: 100%;
+    height: 350px;
+    margin: 0 auto var(--spacing-lg);
+    overflow: hidden;
+    border-radius: var(--border-radius-lg);
+    border: 2px solid var(--color-primary);
+    box-shadow: var(--shadow-md), 0 0 20px rgba(107, 70, 193, 0.3);
+    position: relative;
+    background: linear-gradient(135deg, var(--color-dark-3) 0%, var(--color-dark-4) 100%);
+}
+
+div.ritratto_avatar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 60%, var(--color-dark-2) 100%);
+    pointer-events: none;
+}
+
+div.ritratto_avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform var(--transition-slow);
+}
+
+div.ritratto_avatar:hover img {
+    transform: scale(1.05);
+}
+
+/* Nome Personaggio */
+div.ritratto_nome {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary-light);
+    margin-bottom: var(--spacing-lg);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 10px rgba(107, 70, 193, 0.5);
+}
+
+/* Informazioni Sidebar */
+div.sidebar_info {
+    background: var(--color-dark-3);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+}
+
+div.sidebar_info_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-dark-4);
+}
+
+div.sidebar_info_row:last-child {
+    border-bottom: none;
+}
+
+div.sidebar_info_label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-light-4);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+div.sidebar_info_value {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-light-1);
+}
+
+/* Exp con barra di progresso */
+div.sidebar_exp {
+    margin: var(--spacing-lg) 0;
+}
+
+div.exp_label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-light-4);
+    margin-bottom: var(--spacing-xs);
+    text-transform: uppercase;
+}
+
+div.exp_bar {
+    height: 8px;
+    background: var(--color-dark-4);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+}
+
+div.exp_bar_fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    border-radius: 999px;
+    transition: width var(--transition-slow);
+    box-shadow: 0 0 10px rgba(107, 70, 193, 0.6);
+}
+
+/* Status Box */
+div.sidebar_status {
+    background: var(--color-dark-3);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-lg);
+    min-height: 120px;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-light-2);
+    font-style: italic;
+    position: relative;
+}
+
+div.sidebar_status::before {
+    content: '"';
+    position: absolute;
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+    font-size: 3rem;
+    color: var(--color-primary);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+}
+
+/* Link invia messaggio */
+div.ritratto_invia_messaggio {
+    margin-top: var(--spacing-lg);
+}
+
+div.ritratto_invia_messaggio a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: linear-gradient(135deg, var(--color-secondary) 0%, #DB2777 100%);
+    color: white;
+    border-radius: var(--border-radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+div.ritratto_invia_messaggio a:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md), 0 0 15px rgba(236, 72, 153, 0.5);
+}
+
+/* ========================================
+   PROFILO (Alternativa: Informazioni nella sidebar)
+   ======================================== */
+div.profilo {
+    background: var(--color-dark-3);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-md);
+}
+
+div.profilo_voce {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-dark-4);
+}
+
+div.profilo_voce:last-child {
+    border-bottom: none;
+}
+
+div.profilo_voce_label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-light-4);
+    text-transform: uppercase;
+}
+
+div.profilo_voce_valore {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-light-1);
+}
+
+img.profilo_img_gilda {
+    width: 18px;
+    height: 18px;
+    margin-left: var(--spacing-xs);
+    border-radius: var(--border-radius-sm);
+}
+
+/* ========================================
+   CORPO PRINCIPALE: SCHEDA LIBERA
+   Contenuto HTML/CSS personalizzato dall'utente
+   ======================================== */
+div.scheda_main {
+    flex: 1 1 700px;
+    min-width: 0;
+}
+
+/* Contenitore scheda libera */
+div.background,
+div.scheda_libera {
+    background: var(--color-dark-2);
+    border: 1px solid var(--color-dark-4);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+    min-height: 400px;
+    
+    /* Permette all'utente di inserire HTML/CSS personalizzato */
+    overflow: hidden;
+    word-wrap: break-word;
+}
+
+/* Supporto per contenuti utente */
+div.background *,
+div.scheda_libera * {
+    max-width: 100%;
+}
+
+div.background img,
+div.scheda_libera img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+div.background h1,
+div.background h2,
+div.background h3,
+div.scheda_libera h1,
+div.scheda_libera h2,
+div.scheda_libera h3 {
+    color: var(--color-primary-light);
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+}
+
+div.background p,
+div.scheda_libera p {
+    color: var(--color-light-2);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+}
+
+/* ========================================
+   MENU INTERNO SCHEDA
+   ======================================== */
+div.menu_scheda {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: var(--spacing-xl) 0;
+    padding: var(--spacing-md);
+    background: var(--color-dark-3);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--color-dark-4);
+}
+
+div.menu_scheda a {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: var(--color-glass);
+    border: 1px solid var(--color-dark-4);
+    border-radius: var(--border-radius-md);
+    color: var(--color-light-2);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all var(--transition-fast);
+}
+
+div.menu_scheda a:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ========================================
+   ABILITÀ (se utilizzate)
+   ======================================== */
+div.elenco_abilita {
+    margin: var(--spacing-xl) 0;
+    background: var(--color-dark-3);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-lg);
+}
+
+div.elenco_abilita h3 {
+    color: var(--color-primary-light);
+    margin-bottom: var(--spacing-lg);
+}
+
+div.elenco_abilita table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 var(--spacing-xs);
+}
+
+div.elenco_abilita td {
+    padding: var(--spacing-sm);
+    background: var(--color-dark-2);
+    vertical-align: middle;
+}
+
+div.elenco_abilita tr:hover td {
+    background: var(--color-dark-4);
+}
+
+div.abilita_scheda_nome {
+    font-weight: 600;
+    color: var(--color-light-1);
+}
+
+div.abilita_scheda_car,
+div.abilita_scheda_tank,
+div.abilita_scheda_sub {
+    text-align: center;
+    color: var(--color-light-3);
+    font-family: var(--font-mono);
+}
+
+.skill_incr.active,
+.skill_decr.active {
+    visibility: visible;
+    opacity: 0.7;
+    transition: opacity var(--transition-fast);
+}
+
+.skill_incr.active:hover,
+.skill_decr.active:hover {
+    opacity: 1;
+}
+
+.skill_incr.inactive,
+.skill_decr.inactive {
+    visibility: hidden;
+}
+
+/* ========================================
+   MODIFICA SCHEDA
+   ======================================== */
+div.modifica_scheda {
+    max-width: 900px;
+    margin: var(--spacing-xl) auto;
+    padding: var(--spacing-xl);
+    background: var(--color-dark-2);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+div.modifica_scheda h2 {
+    color: var(--color-primary-light);
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+}
+
+div.modifica_scheda .form_label {
+    color: var(--color-light-1);
+    font-size: 0.875rem;
+}
+
+div.modifica_scheda textarea {
+    min-height: 300px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+}
+
+/* ========================================
+   EQUIPAGGIAMENTO
+   ======================================== */
+div.pagina_scheda_equip,
+div.pagina_scheda_oggetti {
+    padding: var(--spacing-lg);
+}
+
+/* Omino equipaggiamento */
+div.omino_bianco_box {
+    max-width: 500px;
+    margin: var(--spacing-xl) auto;
+    text-align: center;
+    padding: var(--spacing-xl);
+    background: var(--color-dark-3);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+img.omino_bianco_img {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+/* Slot equipaggiamento */
+div[class^="omino_bianco_"] {
+    display: inline-block;
+    border: 2px dashed var(--color-dark-4);
+    border-radius: var(--border-radius-sm);
+    margin: var(--spacing-xs);
+    transition: all var(--transition-fast);
+    background: var(--color-glass);
+}
+
+div[class^="omino_bianco_"]:hover {
+    border-color: var(--color-primary);
+    background: var(--color-glass-hover);
+}
+
+div[class^="omino_bianco_"] img {
+    display: block;
+}
+
+/* Inventario Grid */
+div.pagina_scheda_oggetti table,
+div.pagina_scheda_equip table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: var(--spacing-md);
+}
+
+div.pagina_scheda_oggetti td.casella_elemento,
+div.pagina_scheda_equip td.casella_elemento {
+    background: var(--color-dark-3);
+    border: 1px solid var(--color-dark-4);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-md);
+    text-align: center;
+    transition: all var(--transition-fast);
+}
+
+div.pagina_scheda_oggetti td.casella_elemento:hover,
+div.pagina_scheda_equip td.casella_elemento:hover {
+    border-color: var(--color-primary);
+    background: var(--color-dark-4);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+div.inventario_img {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    border: 2px solid var(--color-dark-4);
+}
+
+div.inventario_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+div.inventario_nome {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-primary-light);
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-sm);
+}
+
+div.inventario_quantita {
+    font-size: 0.8125rem;
+    color: var(--color-light-4);
+    margin-bottom: var(--spacing-md);
+}
+
+div.inventario_riga_proprieta {
+    font-size: 0.75rem;
+    color: var(--color-light-3);
+    margin: var(--spacing-xs) 0;
+}
+
+/* ========================================
+   DIARIO
+   ======================================== */
+.pagina_scheda_diario {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+}
+
+.pagina_scheda_diario .fake-table {
+    width: 100%;
+    margin: var(--spacing-xl) auto;
+    background: var(--color-dark-2);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.pagina_scheda_diario .fake-table .header,
+.pagina_scheda_diario .fake-table .footer {
+    background: var(--color-primary) !important;
+    color: white !important;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.pagina_scheda_diario .fake-table .header {
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+}
+
+.pagina_scheda_diario .fake-table.view-table .footer {
+    border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+}
+
+.pagina_scheda_diario .fake-table .tr {
+    background: var(--color-dark-3);
+    border-bottom: 1px solid var(--color-dark-4);
+    transition: all var(--transition-fast);
+}
+
+.pagina_scheda_diario .fake-table .tr:hover {
+    background: var(--color-dark-4);
+}
+
+.pagina_scheda_diario .fake-table .td {
+    padding: var(--spacing-md);
+    border-right: 1px solid var(--color-dark-4);
+}
+
+.pagina_scheda_diario .fake-table .td:last-child {
+    border-right: none;
+}
+
+.pagina_scheda_diario .fake-table .td button {
+    color: var(--color-primary-light);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.pagina_scheda_diario .fake-table .td button:hover {
+    color: var(--color-secondary);
+}
+
+/* ========================================
+   FORM INPUT NELLA SCHEDA
+   ======================================== */
+div.form_field input.healt_input {
+    width: 60px;
+    text-align: center;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+    div.pagina_scheda {
+        padding: var(--spacing-md);
+    }
+    
+    div.pagina_scheda div.pagebody {
+        gap: var(--spacing-lg);
+    }
+    
+    div.scheda_sidebar {
+        flex: 0 0 280px;
+        padding: var(--spacing-lg);
+    }
+    
+    div.ritratto_avatar {
+        height: 320px;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+    div.pagina_scheda div.pagebody {
+        flex-direction: column;
+        gap: var(--spacing-lg);
+    }
+    
+    div.scheda_sidebar {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        position: static;
+        padding: var(--spacing-md);
+    }
+    
+    div.ritratto_avatar {
+        height: 280px;
+    }
+    
+    div.scheda_main {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+    
+    div.background,
+    div.scheda_libera {
+        padding: var(--spacing-md);
+    }
+    
+    div.menu_scheda {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+    
+    div.menu_scheda a {
+        display: block;
+        text-align: center;
+    }
+    
+    /* Inventario responsive */
+    div.pagina_scheda_oggetti table,
+    div.pagina_scheda_equip table {
+        border-spacing: var(--spacing-sm);
+    }
+    
+    div.inventario_img {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* Mobile piccolo */
+@media screen and (max-width: 480px) {
+    div.ritratto_nome {
+        font-size: 1.25rem;
+    }
+    
+    div.sidebar_info {
+        padding: var(--spacing-md);
+    }
+    
+    div.modifica_scheda {
+        padding: var(--spacing-md);
+    }
+    
+    .pagina_scheda_diario {
+        padding: var(--spacing-sm);
+    }
+    
+    .pagina_scheda_diario .fake-table .td {
+        padding: var(--spacing-sm);
+        font-size: 0.75rem;
+    }
+}
+
+/* ========================================
+   TITOLI BOX SCHEDA
+   ======================================== */
+div.pagina_scheda div.titolo_box {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-primary-light);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+@media print {
+    div.scheda_sidebar {
+        position: static;
+        box-shadow: none;
+    }
+    
+    div.menu_scheda,
+    div.ritratto_invia_messaggio {
+        display: none;
+    }
+}

@@ -1,0 +1,543 @@
+/**
+ * URBAN FANTASY THEME - Messages Stylesheet
+ * Sistema messaggi privati
+ * Design moderno e pulito
+ * 
+ * @theme urban_fantasy
+ * @version 1.0
+ */
+
+/* ========================================
+   LISTA MESSAGGI
+   ======================================== */
+div.pagina_messaggi {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+}
+
+div.pagina_messaggi h2 {
+    font-size: 1.5rem;
+    color: var(--color-primary-light);
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ========================================
+   FILTRI E TOOLBAR
+   ======================================== */
+div.messaggi_toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: var(--color-dark-2);
+    border: 1px solid var(--color-dark-4);
+    border-radius: var(--border-radius-lg);
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+div.messaggi_filtri {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+div.messaggi_filtri button {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: var(--color-dark-3);
+    border: 1px solid var(--color-dark-4);
+    border-radius: var(--border-radius-md);
+    color: var(--color-light-2);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+div.messaggi_filtri button:hover {
+    background: var(--color-dark-4);
+    border-color: var(--color-primary);
+}
+
+div.messaggi_filtri button.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+/* Bottone nuovo messaggio */
+a.nuovo_messaggio,
+button.nuovo_messaggio {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-xl);
+    background: linear-gradient(135deg, var(--color-secondary) 0%, #DB2777 100%);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+}
+
+a.nuovo_messaggio:hover,
+button.nuovo_messaggio:hover {
+    background: linear-gradient(135deg, #F472B6 0%, var(--color-secondary) 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md), 0 0 15px rgba(236, 72, 153, 0.5);
+}
+
+/* ========================================
+   LISTA MESSAGGI
+   ======================================== */
+div.elenco_messaggi {
+    background: var(--color-dark-2);
+    border: 1px solid var(--color-dark-4);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+}
+
+/* Singolo messaggio nella lista */
+div.messaggio_item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-dark-4);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+div.messaggio_item:last-child {
+    border-bottom: none;
+}
+
+div.messaggio_item:hover {
+    background: var(--color-dark-3);
+}
+
+/* Messaggio non letto */
+div.messaggio_item.non_letto {
+    background: rgba(107, 70, 193, 0.05);
+    border-left: 4px solid var(--color-primary);
+}
+
+div.messaggio_item.non_letto:hover {
+    background: rgba(107, 70, 193, 0.1);
+}
+
+/* Avatar mittente */
+div.messaggio_avatar {
+    flex: 0 0 auto;
+}
+
+div.messaggio_avatar img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid var(--color-primary);
+    object-fit: cover;
+}
+
+/* Contenuto messaggio */
+div.messaggio_content {
+    flex: 1;
+    min-width: 0;
+}
+
+div.messaggio_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xs);
+}
+
+div.messaggio_mittente {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-primary-light);
+}
+
+div.messaggio_data {
+    font-size: 0.75rem;
+    color: var(--color-light-4);
+    font-family: var(--font-mono);
+}
+
+div.messaggio_oggetto {
+    font-size: 0.875rem;
+    color: var(--color-light-2);
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+}
+
+div.messaggio_anteprima {
+    font-size: 0.8125rem;
+    color: var(--color-light-4);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Badge e icone */
+div.messaggio_badges {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+    margin-top: var(--spacing-xs);
+}
+
+span.badge {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--color-dark-4);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+span.badge.importante {
+    background: var(--color-danger);
+    color: white;
+}
+
+span.badge.risposto {
+    background: var(--color-accent);
+    color: white;
+}
+
+/* Azioni messaggio */
+div.messaggio_azioni {
+    flex: 0 0 auto;
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+div.messaggio_azioni button {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--border-radius-md);
+    background: var(--color-dark-3);
+    border: 1px solid var(--color-dark-4);
+    color: var(--color-light-3);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+div.messaggio_azioni button:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* ========================================
+   VISUALIZZAZIONE MESSAGGIO SINGOLO
+   ======================================== */
+div.messaggio_dettaglio {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--color-dark-2);
+    border: 1px solid var(--color-dark-4);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+}
+
+/* Header messaggio */
+div.messaggio_dettaglio_header {
+    padding: var(--spacing-xl);
+    background: var(--color-dark-3);
+    border-bottom: 1px solid var(--color-dark-4);
+}
+
+div.messaggio_dettaglio_header_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+div.messaggio_dettaglio_mittente {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+div.messaggio_dettaglio_mittente img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 2px solid var(--color-primary);
+    object-fit: cover;
+}
+
+div.messaggio_dettaglio_mittente_info h3 {
+    font-size: 1.125rem;
+    color: var(--color-primary-light);
+    margin: 0;
+}
+
+div.messaggio_dettaglio_mittente_info p {
+    font-size: 0.8125rem;
+    color: var(--color-light-4);
+    margin: var(--spacing-xs) 0 0;
+}
+
+div.messaggio_dettaglio_oggetto {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-light-1);
+}
+
+/* Corpo messaggio */
+div.messaggio_dettaglio_body {
+    padding: var(--spacing-xl);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    color: var(--color-light-2);
+}
+
+div.messaggio_dettaglio_body p {
+    margin-bottom: var(--spacing-md);
+}
+
+/* Footer con azioni */
+div.messaggio_dettaglio_footer {
+    padding: var(--spacing-lg);
+    background: var(--color-dark-3);
+    border-top: 1px solid var(--color-dark-4);
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   FORM NUOVO MESSAGGIO
+   ======================================== */
+div.form_nuovo_messaggio {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--color-dark-2);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+div.form_nuovo_messaggio h3 {
+    color: var(--color-primary-light);
+    margin-bottom: var(--spacing-xl);
+}
+
+div.form_nuovo_messaggio .form_group {
+    margin-bottom: var(--spacing-lg);
+}
+
+div.form_nuovo_messaggio label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-light-2);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+div.form_nuovo_messaggio input,
+div.form_nuovo_messaggio select,
+div.form_nuovo_messaggio textarea {
+    width: 100%;
+    background: var(--color-dark-3);
+    color: var(--color-light-1);
+    border: 1px solid var(--color-dark-4);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-md);
+    font-size: 0.875rem;
+}
+
+div.form_nuovo_messaggio textarea {
+    min-height: 250px;
+    resize: vertical;
+}
+
+/* Checkbox importante */
+div.form_checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-lg) 0;
+}
+
+div.form_checkbox input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+div.form_checkbox label {
+    margin: 0;
+    text-transform: none;
+    font-weight: normal;
+}
+
+/* ========================================
+   PAGINAZIONE
+   ======================================== */
+div.messaggi_paginazione {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg);
+}
+
+div.messaggi_paginazione a,
+div.messaggi_paginazione span {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-dark-3);
+    border: 1px solid var(--color-dark-4);
+    border-radius: var(--border-radius-md);
+    color: var(--color-light-2);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+    min-width: 40px;
+    text-align: center;
+}
+
+div.messaggi_paginazione a:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+div.messaggi_paginazione span.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+div.nessun_messaggio {
+    text-align: center;
+    padding: var(--spacing-2xl) var(--spacing-xl);
+    color: var(--color-light-4);
+}
+
+div.nessun_messaggio::before {
+    content: '✉️';
+    display: block;
+    font-size: 4rem;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.3;
+}
+
+div.nessun_messaggio p {
+    font-size: 1.125rem;
+    font-style: italic;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+    div.pagina_messaggi {
+        padding: var(--spacing-lg);
+    }
+    
+    div.messaggi_toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+    div.pagina_messaggi {
+        padding: var(--spacing-md);
+    }
+    
+    div.messaggio_item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: var(--spacing-md);
+    }
+    
+    div.messaggio_avatar img {
+        width: 48px;
+        height: 48px;
+    }
+    
+    div.messaggio_header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+    }
+    
+    div.messaggio_azioni {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    div.messaggio_dettaglio_header {
+        padding: var(--spacing-lg);
+    }
+    
+    div.messaggio_dettaglio_header_top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+    
+    div.messaggio_dettaglio_body {
+        padding: var(--spacing-lg);
+    }
+    
+    div.messaggio_dettaglio_footer {
+        flex-direction: column;
+    }
+    
+    div.form_nuovo_messaggio {
+        padding: var(--spacing-lg);
+    }
+}
+
+/* Mobile piccolo */
+@media screen and (max-width: 480px) {
+    div.messaggi_filtri {
+        width: 100%;
+    }
+    
+    div.messaggi_filtri button {
+        flex: 1;
+    }
+    
+    div.messaggio_item {
+        gap: var(--spacing-md);
+    }
+    
+    div.messaggi_paginazione {
+        flex-wrap: wrap;
+    }
+}
